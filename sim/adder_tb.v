@@ -20,7 +20,7 @@ module adder_tb;
     // 测试序列
     initial begin
         // 初始化
-        a = 0;
+  chcp 65001     a = 0;
         b = 0;
         #10;
         
