@@ -1,0 +1,84 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1539-g2693dd32b)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "G:\iverilog\lib\ivl\system.vpi";
+:vpi_module "G:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "G:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "G:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "G:\iverilog\lib\ivl\va_math.vpi";
+S_000001f11ae4ad40 .scope module, "adder_tb" "adder_tb" 2 3;
+ .timescale -9 -12;
+v000001f11ae63480_0 .var "a", 3 0;
+v000001f11ae63520_0 .var "b", 3 0;
+v000001f11ae635c0_0 .net "sum", 4 0, L_000001f11ae86110;  1 drivers
+S_000001f11ae85830 .scope module, "uut" "adder" 2 8, 3 1 0, S_000001f11ae4ad40;
+ .timescale -9 -12;
+    .port_info 0 /INPUT 4 "a";
+    .port_info 1 /INPUT 4 "b";
+    .port_info 2 /OUTPUT 5 "sum";
+v000001f11ae49f30_0 .net *"_ivl_0", 4 0, L_000001f11ae63660;  1 drivers
+L_000001f11aede858 .functor BUFT 1, C4<0>, C4<0>, C4<0>, C4<0>;
+v000001f11ae859c0_0 .net *"_ivl_3", 0 0, L_000001f11aede858;  1 drivers
+v000001f11ae85a60_0 .net *"_ivl_4", 4 0, L_000001f11ae63700;  1 drivers
+L_000001f11aede8a0 .functor BUFT 1, C4<0>, C4<0>, C4<0>, C4<0>;
+v000001f11ae85b00_0 .net *"_ivl_7", 0 0, L_000001f11aede8a0;  1 drivers
+v000001f11ae85ba0_0 .net "a", 3 0, v000001f11ae63480_0;  1 drivers
+v000001f11ae63340_0 .net "b", 3 0, v000001f11ae63520_0;  1 drivers
+v000001f11ae633e0_0 .net "sum", 4 0, L_000001f11ae86110;  alias, 1 drivers
+L_000001f11ae63660 .concat [ 4 1 0 0], v000001f11ae63480_0, L_000001f11aede858;
+L_000001f11ae63700 .concat [ 4 1 0 0], v000001f11ae63520_0, L_000001f11aede8a0;
+L_000001f11ae86110 .arith/sum 5, L_000001f11ae63660, L_000001f11ae63700;
+    .scope S_000001f11ae4ad40;
+T_0 ;
+    %vpi_call 2 16 "$dumpfile", "sim/adder_tb.vcd" {0 0 0};
+    %vpi_call 2 17 "$dumpvars", 32'sb00000000000000000000000000000000, S_000001f11ae4ad40 {0 0 0};
+    %end;
+    .thread T_0;
+    .scope S_000001f11ae4ad40;
+T_1 ;
+    %pushi/vec4 0, 0, 4;
+    %store/vec4 v000001f11ae63480_0, 0, 4;
+    %pushi/vec4 0, 0, 4;
+    %store/vec4 v000001f11ae63520_0, 0, 4;
+    %delay 10000, 0;
+    %pushi/vec4 2, 0, 4;
+    %store/vec4 v000001f11ae63480_0, 0, 4;
+    %pushi/vec4 3, 0, 4;
+    %store/vec4 v000001f11ae63520_0, 0, 4;
+    %delay 10000, 0;
+    %vpi_call 2 31 "$display", "\346\265\213\350\257\2251: %d + %d = %d", v000001f11ae63480_0, v000001f11ae63520_0, v000001f11ae635c0_0 {0 0 0};
+    %pushi/vec4 15, 0, 4;
+    %store/vec4 v000001f11ae63480_0, 0, 4;
+    %pushi/vec4 1, 0, 4;
+    %store/vec4 v000001f11ae63520_0, 0, 4;
+    %delay 10000, 0;
+    %vpi_call 2 37 "$display", "\346\265\213\350\257\2252: %d + %d = %d", v000001f11ae63480_0, v000001f11ae63520_0, v000001f11ae635c0_0 {0 0 0};
+    %pushi/vec4 8, 0, 4;
+    %store/vec4 v000001f11ae63480_0, 0, 4;
+    %pushi/vec4 8, 0, 4;
+    %store/vec4 v000001f11ae63520_0, 0, 4;
+    %delay 10000, 0;
+    %vpi_call 2 43 "$display", "\346\265\213\350\257\2253: %d + %d = %d", v000001f11ae63480_0, v000001f11ae63520_0, v000001f11ae635c0_0 {0 0 0};
+    %pushi/vec4 15, 0, 4;
+    %store/vec4 v000001f11ae63480_0, 0, 4;
+    %pushi/vec4 15, 0, 4;
+    %store/vec4 v000001f11ae63520_0, 0, 4;
+    %delay 10000, 0;
+    %vpi_call 2 49 "$display", "\346\265\213\350\257\2254: %d + %d = %d", v000001f11ae63480_0, v000001f11ae63520_0, v000001f11ae635c0_0 {0 0 0};
+    %vpi_call 2 51 "$display", "\012======= \346\211\200\346\234\211\346\265\213\350\257\225\345\256\214\346\210\220 =======" {0 0 0};
+    %vpi_call 2 52 "$display", "\346\227\266\351\227\264: %0t ns", $time {0 0 0};
+    %vpi_call 2 53 "$finish" {0 0 0};
+    %end;
+    .thread T_1;
+    .scope S_000001f11ae4ad40;
+T_2 ;
+    %vpi_call 2 58 "$monitor", "\346\227\266\351\227\264: %0t ns, a = %d, b = %d, sum = %d", $time, v000001f11ae63480_0, v000001f11ae63520_0, v000001f11ae635c0_0 {0 0 0};
+    %end;
+    .thread T_2;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "sim/adder_tb.v";
+    "rtl/adder.v";

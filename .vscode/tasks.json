@@ -1,0 +1,48 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Make: 编译仿真",
+            "type": "shell",
+            "command": "make",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Make: 编译",
+            "type": "shell",
+            "command": "make",
+            "args": ["compile"]
+        },
+        {
+            "label": "Make: 仿真",
+            "type": "shell",
+            "command": "make",
+            "args": ["simulate"]
+        },
+        {
+            "label": "Make: 查看波形",
+            "type": "shell",
+            "command": "make",
+            "args": ["wave"]
+        },
+        {
+            "label": "Make: 一键运行",
+            "type": "shell",
+            "command": "make",
+            "args": ["run"]
+        },
+        {
+            "label": "Make: 清理",
+            "type": "shell",
+            "command": "make",
+            "args": ["clean"]
+        }
+    ]
+}
